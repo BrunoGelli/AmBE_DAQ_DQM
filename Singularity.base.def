@@ -1,0 +1,26 @@
+BootStrap: docker
+From: ubuntu:22.04
+
+%post
+    apt-get update && apt-get install -y \
+        g++ \
+        build-essential \
+        curl \
+        libx11-6 \
+        libxext6 \
+        libxft2 \
+        libxrender1 \
+        libtbb2 \
+        libtbb-dev \
+        bash \
+        ca-certificates \
+        cmake \
+        libusb-1.0-0-dev \
+        wget \
+        tar \
+        python3 \
+        python3-pip \
+        libboost-dev
+
+%environment
+    SHELL=/bin/bash

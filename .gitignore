@@ -1,0 +1,24 @@
+# Ignore data output folder
+/data_out/
+
+# Ignore build artifacts
+*.sif
+*.img
+*.tar.gz
+*.tar.xz
+
+# Ignore temporary files
+*.o
+*.so
+*.exe
+*.log
+*.root
+
+# Ignore IDE/editor files
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Ignore system files
+Thumbs.db

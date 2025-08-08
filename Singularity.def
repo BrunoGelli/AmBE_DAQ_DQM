@@ -1,0 +1,86 @@
+Bootstrap: localimage
+From: ubuntu22.04-base.sif
+
+%files
+    ./libraries/CAENVMELib-v4.0.2.tar.gz /build_files/
+    ./libraries/CAENComm-v1.7.0.tgz /build_files/
+    ./libraries/caen_felib-v1.3.2.tar.gz /build_files/
+    ./libraries/caen_dig2-v1.8.1.tar.gz /build_files/
+    ./libraries/CAENDigitizer-v2.18.0.tar.xz /build_files/
+    ./libraries/root_v6.36.02.Linux-ubuntu22.04-x86_64-gcc11.4.tar.gz /build_files/
+
+%environment
+    export SHELL=/bin/bash
+    export ROOTSYS=/build_files/root
+    export PATH=$ROOTSYS/bin:$PATH
+    export LD_LIBRARY_PATH=$ROOTSYS/lib:$LD_LIBRARY_PATH
+
+
+
+%post
+    # Install minimal build dependencies
+        # not necessay, built in the base container.
+
+    ##########################
+    # Install CAENVME
+    ##########################
+    cd /build_files/
+    ls && tar -xzf CAENVMELib-v4.0.2.tar.gz
+    cd CAENVMELib-v4.0.2/lib
+    sh install_x64
+
+    ##########################
+    # Install CAENComm
+    ##########################
+    cd /build_files/
+    ls && tar -xzf CAENComm-v1.7.0.tgz
+    cd CAENComm-v1.7.0/lib
+    sh install_x64
+
+    ##########################
+    # Install CAEN FE lib
+    ##########################
+    cd /build_files/ && tar -xzf caen_felib-v1.3.2.tar.gz
+    cd caen_felib-v1.3.2
+    ./configure --disable-assert
+    make
+    make install
+    ldconfig
+
+    ##########################
+    # Install CAENDigitizer v1.8.1
+    ##########################
+    cd /build_files/ && tar -xzf caen_dig2-v1.8.1.tar.gz
+    cd caen_dig2-v1.8.1
+    ./configure --disable-assert
+    make
+    make install
+    ldconfig
+
+    ##########################
+    # Install CAENDigitizer v2.18.0
+    ##########################
+    cd /build_files/ && tar -xf CAENDigitizer-v2.18.0.tar.xz
+    cd CAENDigitizer-v2.18.0/lib
+    sh install_x64
+
+
+    ##########################
+    # Install minimal ROOT
+    ##########################
+
+    cd /build_files/
+    tar -xzf root_v6.36.02.Linux-ubuntu22.04-x86_64-gcc11.4.tar.gz
+
+    # Cleanup
+    rm -rf /build_files/*.tar.gz
+
+%runscript
+    #!/bin/bash
+    source /build_files/root/bin/thisroot.sh
+    exec "$@"
+
+%apprun shell
+    #!/bin/bash
+    source /build_files/root/bin/thisroot.sh
+    exec /bin/bash
